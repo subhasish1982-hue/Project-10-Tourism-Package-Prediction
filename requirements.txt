@@ -1,0 +1,21 @@
+# Core data and numerical stack
+pandas>=2.2,<4
+numpy>=1.26,<3
+
+# Modelling
+scikit-learn>=1.5,<2
+xgboost>=2.1,<4
+
+# Visualisation and persistence
+matplotlib>=3.8,<4
+seaborn>=0.13,<1
+joblib>=1.4,<2
+
+# Experiment tracking
+mlflow>=2.17,<4
+
+# Deployment
+streamlit>=1.40,<2
+
+# Configuration
+pyyaml>=6,<7

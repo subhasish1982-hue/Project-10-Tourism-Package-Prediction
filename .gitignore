@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# MLflow local tracking store and UI logs
+experiments/mlruns/
+mlflow_ui.log
+
+# Generated workflow artifacts (recreated by GitHub Actions)
+artifacts/*.csv
+artifacts/*.json
+
+# Colab / Jupyter
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
