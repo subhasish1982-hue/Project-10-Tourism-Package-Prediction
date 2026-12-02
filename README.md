@@ -126,7 +126,7 @@ Artifacts are passed between jobs with `actions/upload-artifact` and `actions/do
 ## Useful Links
 
 - GitHub Repository: https://github.com/subhasish1982-hue/Project-10-Tourism-Package-Prediction
-- Streamlit App: Add the Streamlit Community Cloud URL after deployment.
+- Streamlit App: https://project-10-tourism-package-prediction-ymhkrero85xvmarjdotcow.streamlit.app/
 
 ## Rubric Mapping
 
