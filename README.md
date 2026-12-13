@@ -98,6 +98,7 @@ streamlit run app.py
 ```
 
 The app loads `models/best_model.pkl`, collects customer inputs, builds a model-ready dataframe and displays the purchase prediction and probability.
+Choose Light, Dark, Ocean, Forest or Sunset from the sidebar's **App theme** selector; your selection remains active as you interact with the app.
 
 ## GitHub Actions Workflow
 
