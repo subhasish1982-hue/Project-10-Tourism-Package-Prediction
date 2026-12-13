@@ -9,6 +9,112 @@ except ImportError:  # pragma: no cover - fallback when executed as a plain scri
     import predict
     import utils
 
+THEMES = {
+    "Light": {
+        "page-bg": "#f3f6fb",
+        "surface": "#ffffff",
+        "surface-alt": "#eef3f8",
+        "text": "#17243b",
+        "muted": "#5b6b80",
+        "border": "#dce5ef",
+        "accent": "#147d78",
+        "accent-end": "#126f65",
+        "hero-start": "#10243e",
+        "hero-middle": "#174a68",
+        "hero-end": "#08766f",
+        "hero-eyebrow": "#e9fff7",
+        "hero-copy": "#f3fbff",
+        "likely-bg": "#f1fbf6",
+        "likely-border": "#9bd9c5",
+        "unlikely-bg": "#f6f8fc",
+        "button-shadow": "rgba(20, 125, 120, 0.22)",
+    },
+    "Dark": {
+        "page-bg": "#101827",
+        "surface": "#182437",
+        "surface-alt": "#223149",
+        "text": "#f1f5fb",
+        "muted": "#a6b4c8",
+        "border": "#34445d",
+        "accent": "#08756b",
+        "accent-end": "#0b675c",
+        "hero-start": "#111b30",
+        "hero-middle": "#183b58",
+        "hero-end": "#126b68",
+        "hero-eyebrow": "#e1fff6",
+        "hero-copy": "#f3fbff",
+        "likely-bg": "#17352f",
+        "likely-border": "#327c69",
+        "unlikely-bg": "#202d40",
+        "button-shadow": "rgba(49, 168, 143, 0.24)",
+    },
+    "Ocean": {
+        "page-bg": "#edf7fb",
+        "surface": "#ffffff",
+        "surface-alt": "#e2f1f7",
+        "text": "#123047",
+        "muted": "#527084",
+        "border": "#c8e0eb",
+        "accent": "#087eae",
+        "accent-end": "#087a89",
+        "hero-start": "#0b2943",
+        "hero-middle": "#075b83",
+        "hero-end": "#08717a",
+        "hero-eyebrow": "#e5fcff",
+        "hero-copy": "#f3fbff",
+        "likely-bg": "#e9f8f2",
+        "likely-border": "#9bd9c5",
+        "unlikely-bg": "#edf6fa",
+        "button-shadow": "rgba(8, 126, 174, 0.22)",
+    },
+    "Forest": {
+        "page-bg": "#f0f5ef",
+        "surface": "#ffffff",
+        "surface-alt": "#e8f0e5",
+        "text": "#20392d",
+        "muted": "#5c7062",
+        "border": "#d1dfd0",
+        "accent": "#39734c",
+        "accent-end": "#3d7745",
+        "hero-start": "#1b3429",
+        "hero-middle": "#315c3d",
+        "hero-end": "#426f3c",
+        "hero-eyebrow": "#f0ffe9",
+        "hero-copy": "#f3fbff",
+        "likely-bg": "#edf7eb",
+        "likely-border": "#b2d8a8",
+        "unlikely-bg": "#f3f6f0",
+        "button-shadow": "rgba(57, 115, 76, 0.22)",
+    },
+    "Sunset": {
+        "page-bg": "#fff5ef",
+        "surface": "#ffffff",
+        "surface-alt": "#fff0e7",
+        "text": "#422a35",
+        "muted": "#806b72",
+        "border": "#f0d7cc",
+        "accent": "#a95143",
+        "accent-end": "#a9473e",
+        "hero-start": "#442b46",
+        "hero-middle": "#914d59",
+        "hero-end": "#a95143",
+        "hero-eyebrow": "#fff4e3",
+        "hero-copy": "#fff8f1",
+        "likely-bg": "#f0f8ed",
+        "likely-border": "#b8d7a8",
+        "unlikely-bg": "#fff2eb",
+        "button-shadow": "rgba(191, 90, 85, 0.22)",
+    },
+}
+
+THEME_ICONS = {
+    "Light": "☀️",
+    "Dark": "🌙",
+    "Ocean": "🌊",
+    "Forest": "🌲",
+    "Sunset": "🌅",
+}
+
 st.set_page_config(
     page_title="Visit with Us | Wellness Tourism",
     page_icon="✈️",
@@ -16,22 +122,53 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+st.sidebar.markdown("## ✈️ Visit with Us")
+st.sidebar.caption("Build a traveler profile to generate a purchase prediction.")
+selected_theme = st.sidebar.selectbox(
+    "App theme",
+    options=list(THEMES),
+    format_func=lambda theme: f"{THEME_ICONS[theme]} {theme}",
+    key="app_theme",
+)
+theme_variables = "\n".join(
+    f"    --{name}: {value};" for name, value in THEMES[selected_theme].items()
+)
+
 st.markdown(
     """
     <style>
+    :root {
+/*THEME_VARIABLES*/
+    }
+    .stApp,
     [data-testid="stAppViewContainer"] {
-        background: #f3f6fb;
-        color: #17243b;
+        background: var(--page-bg);
+        color: var(--text);
     }
     [data-testid="stHeader"] {
-        background: rgba(243, 246, 251, 0.88);
+        background: var(--page-bg);
     }
     [data-testid="stSidebar"] {
-        background: #ffffff;
-        border-right: 1px solid #e4eaf3;
+        background: var(--surface);
+        border-right: 1px solid var(--border);
     }
     [data-testid="stSidebar"] > div:first-child {
         padding-top: 1.2rem;
+    }
+    [data-testid="stMarkdownContainer"] {
+        color: var(--text);
+    }
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] h1,
+    [data-testid="stMarkdownContainer"] h2,
+    [data-testid="stMarkdownContainer"] h3 {
+        color: var(--text);
+    }
+    [data-testid="stWidgetLabel"],
+    [data-testid="stWidgetLabel"] p,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] label p {
+        color: var(--text);
     }
     .block-container {
         max-width: 1180px;
@@ -42,13 +179,18 @@ st.markdown(
         padding: 2.5rem 2.7rem;
         margin-bottom: 1.5rem;
         color: #ffffff;
-        background: linear-gradient(118deg, #10243e 0%, #174a68 60%, #168b83 100%);
+        background: linear-gradient(
+            118deg,
+            var(--hero-start) 0%,
+            var(--hero-middle) 60%,
+            var(--hero-end) 100%
+        );
         border-radius: 24px;
-        box-shadow: 0 18px 42px rgba(21, 54, 78, 0.16);
+        box-shadow: 0 18px 42px rgba(21, 54, 78, 0.18);
     }
     .hero-eyebrow {
         margin: 0 0 0.8rem;
-        color: #a7e8d8;
+        color: var(--hero-eyebrow);
         font-size: 0.76rem;
         font-weight: 750;
         letter-spacing: 0.15em;
@@ -64,38 +206,38 @@ st.markdown(
     .hero-copy {
         max-width: 690px;
         margin: 1rem 0 0;
-        color: #d7e6f1;
+        color: var(--hero-copy);
         font-size: 1.05rem;
         line-height: 1.7;
     }
     .section-heading {
         margin: 1.8rem 0 0.35rem;
-        color: #17243b;
+        color: var(--text);
         font-size: 1.35rem;
         font-weight: 720;
     }
     .section-copy {
         margin: 0 0 1rem;
-        color: #64748b;
+        color: var(--muted);
     }
     .result-card {
         padding: 1.4rem 1.6rem;
         margin: 0.5rem 0 1rem;
-        border: 1px solid #dce5ef;
+        border: 1px solid var(--border);
         border-radius: 18px;
-        background: #ffffff;
+        background: var(--surface);
     }
     .result-card.likely {
-        border-color: #9bd9c5;
-        background: linear-gradient(120deg, #f1fbf6, #ffffff);
+        border-color: var(--likely-border);
+        background: linear-gradient(120deg, var(--likely-bg), var(--surface));
     }
     .result-card.unlikely {
-        border-color: #d7e2ee;
-        background: linear-gradient(120deg, #f6f8fc, #ffffff);
+        border-color: var(--border);
+        background: linear-gradient(120deg, var(--unlikely-bg), var(--surface));
     }
     .result-kicker {
         margin: 0 0 0.35rem;
-        color: #64748b;
+        color: var(--muted);
         font-size: 0.78rem;
         font-weight: 700;
         letter-spacing: 0.1em;
@@ -103,41 +245,103 @@ st.markdown(
     }
     .result-title {
         margin: 0;
-        color: #17243b;
+        color: var(--text);
         font-size: 1.55rem;
         font-weight: 750;
     }
     .result-copy {
         margin: 0.5rem 0 0;
-        color: #64748b;
+        color: var(--muted);
         line-height: 1.55;
+    }
+    [data-testid="stNumberInput"] input,
+    [data-testid="stTextInput"] input,
+    [data-testid="stDateInput"] input,
+    [data-testid="stSelectbox"] input,
+    [data-baseweb="select"] > div {
+        border-color: var(--border);
+        background-color: var(--surface-alt);
+        color: var(--text);
+    }
+    [data-testid="stSelectbox"] [role="group"] {
+        border-color: var(--border);
+        background-color: var(--surface-alt);
+        color: var(--text);
+    }
+    [data-testid="stNumberInput"] button {
+        border-color: var(--border);
+        background-color: var(--surface-alt);
+        color: var(--text);
+    }
+    [data-testid="stExpander"] {
+        border-color: var(--border);
+        background: var(--surface);
+    }
+    [data-testid="stExpander"] details > summary {
+        background: var(--surface-alt);
+        color: var(--text);
+    }
+    [data-testid="stExpander"] details > summary p {
+        color: var(--text);
+    }
+    [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+        background: var(--surface);
+        color: var(--text);
+    }
+    [data-testid="stAlert"] {
+        border-color: var(--border);
+        background: var(--surface-alt);
+        color: var(--text);
+    }
+    [data-testid="stAlert"] > div {
+        border-color: var(--border);
+        background: var(--surface-alt);
+        color: var(--text);
+    }
+    [data-testid="stAlert"] p {
+        color: var(--text);
+    }
+    [data-baseweb="popover"],
+    [role="listbox"] {
+        border-color: var(--border);
+        background: var(--surface);
+        color: var(--text);
+    }
+    [role="option"] {
+        color: var(--text);
     }
     div.stButton > button {
         min-height: 3rem;
         border: 0;
         border-radius: 12px;
-        background: linear-gradient(100deg, #147d78, #1d9a83);
+        background: linear-gradient(100deg, var(--accent), var(--accent-end));
         color: #ffffff;
         font-weight: 700;
-        box-shadow: 0 8px 18px rgba(20, 125, 120, 0.2);
+        box-shadow: 0 8px 18px var(--button-shadow);
         transition: transform 120ms ease, box-shadow 120ms ease;
     }
     div.stButton > button:hover {
         transform: translateY(-1px);
         border: 0;
-        box-shadow: 0 11px 22px rgba(20, 125, 120, 0.28);
+        box-shadow: 0 11px 22px var(--button-shadow);
         color: #ffffff;
     }
     div[data-testid="stMetric"] {
         padding: 1rem;
-        border: 1px solid #e4eaf3;
+        border: 1px solid var(--border);
         border-radius: 14px;
-        background: #ffffff;
+        background: var(--surface);
+    }
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricValue"],
+    [data-testid="stCheckbox"] label,
+    [data-testid="stRadio"] label {
+        color: var(--text);
     }
     .footer {
         padding-top: 1rem;
-        border-top: 1px solid #e1e8f0;
-        color: #718096;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
         font-size: 0.88rem;
     }
     @media (max-width: 640px) {
@@ -150,7 +354,7 @@ st.markdown(
         }
     }
     </style>
-    """,
+    """.replace("/*THEME_VARIABLES*/", theme_variables),
     unsafe_allow_html=True,
 )
 
@@ -168,9 +372,6 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-
-st.sidebar.markdown("## ✈️ Visit with Us")
-st.sidebar.caption("Build a traveler profile to generate a purchase prediction.")
 
 DISPLAY_LABELS = {
     "Age": "Traveler age",
